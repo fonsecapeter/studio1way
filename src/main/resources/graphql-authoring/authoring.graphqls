@@ -1,6 +1,7 @@
 type Mutation {
     createExperimentalProject(input: CreateExperimentalProjectInput!): ExperimentalProject
     createWoodWork(input: CreateWoodWorkInput!): WoodWork
+    createCeramicWare(input: CreateCeramicWareInput!): CeramicWare
 }
 
 input CreateExperimentalProjectInput {
@@ -20,6 +21,18 @@ input CreateWoodWorkInput {
     description: String!
     materials: String!
     finish: WoodWorkFinish!
+    dimensions: Project3DimensionInput!
+    id: ID
+    links: [ProjectLinkInput!]
+    images: [ProjectImageInput!]!
+}
+
+input CreateCeramicWareInput {
+    name: String!
+    date: String!
+    description: String!
+    clayBody: CeramicWareClayBody!
+    glaze: String!
     dimensions: Project3DimensionInput!
     id: ID
     links: [ProjectLinkInput!]
@@ -59,4 +72,10 @@ enum WoodWorkFinish {
 enum VideoAspectRatio {
     WIDE
     FULL
+}
+
+enum CeramicWareClayBody {
+    CROCKD
+    GRAY_STONEWARE
+    WHITE_STONEWARE
 }

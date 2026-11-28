@@ -39,6 +39,10 @@ public final class AuthoringSchema {
                                 "createExperimentalProject",
                                 new CreateExperimentalProjectFetcher(derivatives)
                             )
+                            .dataFetcher(
+                                "createCeramicWare",
+                                new CreateCeramicWareFetcher(derivatives)
+                            )
                 )
             )
             .build();

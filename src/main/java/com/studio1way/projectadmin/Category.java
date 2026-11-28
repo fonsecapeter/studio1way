@@ -27,6 +27,19 @@ public enum Category {
         " --finish TUNG_OIL --dimensions-height 18 --dimensions-width 14" +
         " --dimensions-depth 10 --image-source-path ~/Downloads/stool.jpg" +
         " --image-name stool --image-alt \"oak step stool\" --image-icon true"
+    ),
+    CERAMICWARE(
+        "ceramicware",
+        "ceramicwares",
+        "createCeramicWare",
+        "CreateCeramicWareInput",
+        true,
+        "/ceramics",
+        "bin/add-project create ceramicware --name \"Red Stripe Cup\" --date 2024-06" +
+        " --description \"A cup with a red stripe.\" --clay-body WHITE_STONEWARE" +
+        " --glaze \"clear\" --dimensions-height 4 --dimensions-width 3" +
+        " --dimensions-depth 3 --image-source-path ~/Downloads/cup.jpg" +
+        " --image-name cup --image-alt \"white stoneware cup\" --image-icon true"
     );
 
     private final String cliName;
