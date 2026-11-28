@@ -1,0 +1,31 @@
+{
+  "id": "test-ceramic-ware",
+  "name": "Test Ceramic Ware",
+  "icon": {
+    "path": "ceramicwares/test_ceramic_ware/corner",
+    "ext": "JPG",
+    "alt": "the test ceramic ware corner"
+  },
+  "links": [],
+  "date": "2026-11-28",
+  "description": "Throwaway demo of the ceramic ware create flow. Not a real project.",
+  "images": [
+    {
+      "path": "ceramicwares/test_ceramic_ware/corner",
+      "ext": "JPG",
+      "alt": "the test ceramic ware corner"
+    },
+    {
+      "path": "ceramicwares/test_ceramic_ware/in_situ",
+      "ext": "JPG",
+      "alt": "the test ceramic ware in place"
+    }
+  ],
+  "clayBody": "GRAY_STONEWARE",
+  "glaze": "ash",
+  "dimensions": {
+    "height": 5.0,
+    "width": 4.0,
+    "depth": 4.0
+  }
+}
