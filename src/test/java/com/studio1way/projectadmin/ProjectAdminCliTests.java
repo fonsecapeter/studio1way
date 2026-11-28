@@ -34,6 +34,7 @@ public class ProjectAdminCliTests {
         assertThat(run.out()).contains("bin/add-project create <category> [flags]");
         assertThat(run.out()).contains("bin/add-project --describe experiment");
         assertThat(run.out()).contains("bin/add-project --describe woodwork");
+        assertThat(run.out()).contains("bin/add-project --describe ceramicware");
         assertThat(run.out()).doesNotContain("CreateExperimentalProjectInput");
         assertThat(run.out()).doesNotContain("WIDE");
     }
@@ -67,6 +68,22 @@ public class ProjectAdminCliTests {
         assertThat(run.out()).contains("--dimensions-width <Float> (required)");
         assertThat(run.out()).contains("--dimensions-depth <Float> (required)");
         assertThat(run.out()).contains("bin/add-project create woodwork");
+    }
+
+    @Test
+    public void describeCeramicWarePrintsTheSchemaDerivedFlagSurfaceAndAnExample() {
+        Run run = run("--describe", "ceramicware");
+
+        assertThat(run.exitCode()).isZero();
+        assertThat(run.out())
+            .contains(
+                "--clay-body <CeramicWareClayBody> (required) (one of: CROCKD, GRAY_STONEWARE, WHITE_STONEWARE)"
+            );
+        assertThat(run.out()).contains("--glaze <String> (required)");
+        assertThat(run.out()).contains("--dimensions-height <Float> (required)");
+        assertThat(run.out()).contains("--dimensions-width <Float> (required)");
+        assertThat(run.out()).contains("--dimensions-depth <Float> (required)");
+        assertThat(run.out()).contains("bin/add-project create ceramicware");
     }
 
     @Test

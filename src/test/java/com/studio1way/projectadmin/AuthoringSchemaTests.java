@@ -27,13 +27,21 @@ public class AuthoringSchemaTests {
     private final ExecutionGraphQlService fakeService = AuthoringSchema.executionService(
         fakeDerivatives()
     );
-    private final Path resourceFile = Path.of(
+    private final Path experimentResourceFile = Path.of(
         AppRoot.PATH,
         "src/main/resources/projects/experiments/test_project.json"
     );
-    private final Path assetsDir = Path.of(
+    private final Path experimentAssetsDir = Path.of(
         AppRoot.PATH,
         "frontend/src/assets/img/projects/experiments/test_project"
+    );
+    private final Path ceramicResourceFile = Path.of(
+        AppRoot.PATH,
+        "src/main/resources/projects/ceramicwares/test_project.json"
+    );
+    private final Path ceramicAssetsDir = Path.of(
+        AppRoot.PATH,
+        "frontend/src/assets/img/projects/ceramicwares/test_project"
     );
     private String originalPreview;
 
@@ -44,8 +52,10 @@ public class AuthoringSchemaTests {
 
     @AfterEach
     public void cleanUp() throws IOException {
-        Files.deleteIfExists(resourceFile);
-        deleteRecursively(assetsDir);
+        Files.deleteIfExists(experimentResourceFile);
+        Files.deleteIfExists(ceramicResourceFile);
+        deleteRecursively(experimentAssetsDir);
+        deleteRecursively(ceramicAssetsDir);
         PreviewPages.restore(originalPreview);
     }
 
@@ -94,6 +104,53 @@ public class AuthoringSchemaTests {
                 .getFieldDefinition("createExperimentalProject")
         )
             .isNotNull();
+    }
+
+    @Test
+    public void authoringSchemaHasACreateCeramicWareMutationWithTheClayBodyEnum() {
+        assertThat(
+            AuthoringSchema
+                .graphQlSource()
+                .schema()
+                .getMutationType()
+                .getFieldDefinition("createCeramicWare")
+        )
+            .isNotNull();
+        assertThat(
+            AuthoringSchema.graphQlSource().schema().getType("CeramicWareClayBody")
+        )
+            .isNotNull();
+    }
+
+    @Test
+    public void aValidCeramicWareCreateOperationExecutesWithoutErrors() {
+        ExecutionResult result = execute(
+            fakeService,
+            """
+            mutation {
+                createCeramicWare(input: {
+                    name: "Test Project"
+                    date: "2026-01"
+                    description: "A test project."
+                    clayBody: WHITE_STONEWARE
+                    glaze: "clear"
+                    dimensions: { height: 4, width: 3, depth: 3 }
+                    links: [{ url: "https://example.com", text: "Example" }]
+                    images: [{
+                        sourcePath: "%s"
+                        name: "main"
+                        alt: "main view"
+                        icon: true
+                    }]
+                }) { id }
+            }
+            """.formatted(
+                    AppRoot.PATH +
+                    "/frontend/src/assets/img/projects/woodworks/poplar_shelf/in_situ/100.jpg"
+                )
+        );
+
+        assertThat(result.getErrors()).isEmpty();
     }
 
     @Test
