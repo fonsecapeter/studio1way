@@ -35,6 +35,7 @@ public class ProjectAdminCliTests {
         assertThat(run.out()).contains("bin/add-project --describe experiment");
         assertThat(run.out()).contains("bin/add-project --describe woodwork");
         assertThat(run.out()).contains("bin/add-project --describe ceramicware");
+        assertThat(run.out()).contains("bin/add-project --describe painting");
         assertThat(run.out()).doesNotContain("CreateExperimentalProjectInput");
         assertThat(run.out()).doesNotContain("WIDE");
     }
@@ -84,6 +85,23 @@ public class ProjectAdminCliTests {
         assertThat(run.out()).contains("--dimensions-width <Float> (required)");
         assertThat(run.out()).contains("--dimensions-depth <Float> (required)");
         assertThat(run.out()).contains("bin/add-project create ceramicware");
+    }
+
+    @Test
+    public void describePaintingPrintsTheSchemaDerivedFlagSurfaceAndAnExample() {
+        Run run = run("--describe", "painting");
+
+        assertThat(run.exitCode()).isZero();
+        assertThat(run.out()).contains("--surface <String> (required)");
+        assertThat(run.out())
+            .contains(
+                "--medium <PaintingMedium> (required) (one of: OIL, ACRYLIC, PASTEL, OIL_PASTEL, WATERCOLOR, SHARPIE)"
+            );
+        assertThat(run.out()).contains("--varnished <Boolean> (required)");
+        assertThat(run.out()).contains("--dimensions-height <Float> (required)");
+        assertThat(run.out()).contains("--dimensions-width <Float> (required)");
+        assertThat(run.out()).doesNotContain("--dimensions-depth");
+        assertThat(run.out()).contains("bin/add-project create painting");
     }
 
     @Test

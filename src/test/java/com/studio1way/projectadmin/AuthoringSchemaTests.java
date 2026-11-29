@@ -43,6 +43,14 @@ public class AuthoringSchemaTests {
         AppRoot.PATH,
         "frontend/src/assets/img/projects/ceramicwares/test_project"
     );
+    private final Path paintingResourceFile = Path.of(
+        AppRoot.PATH,
+        "src/main/resources/projects/paintings/test_project.json"
+    );
+    private final Path paintingAssetsDir = Path.of(
+        AppRoot.PATH,
+        "frontend/src/assets/img/projects/paintings/test_project"
+    );
     private String originalPreview;
 
     @BeforeEach
@@ -54,8 +62,10 @@ public class AuthoringSchemaTests {
     public void cleanUp() throws IOException {
         Files.deleteIfExists(experimentResourceFile);
         Files.deleteIfExists(ceramicResourceFile);
+        Files.deleteIfExists(paintingResourceFile);
         deleteRecursively(experimentAssetsDir);
         deleteRecursively(ceramicAssetsDir);
+        deleteRecursively(paintingAssetsDir);
         PreviewPages.restore(originalPreview);
     }
 
@@ -120,6 +130,52 @@ public class AuthoringSchemaTests {
             AuthoringSchema.graphQlSource().schema().getType("CeramicWareClayBody")
         )
             .isNotNull();
+    }
+
+    @Test
+    public void authoringSchemaHasACreatePaintingMutationWithTheMediumEnum() {
+        assertThat(
+            AuthoringSchema
+                .graphQlSource()
+                .schema()
+                .getMutationType()
+                .getFieldDefinition("createPainting")
+        )
+            .isNotNull();
+        assertThat(AuthoringSchema.graphQlSource().schema().getType("PaintingMedium"))
+            .isNotNull();
+    }
+
+    @Test
+    public void aValidPaintingCreateOperationExecutesWithoutErrors() {
+        ExecutionResult result = execute(
+            fakeService,
+            """
+            mutation {
+                createPainting(input: {
+                    name: "Test Project"
+                    date: "2026-01"
+                    description: "A test project."
+                    surface: "canvas"
+                    medium: OIL
+                    varnished: false
+                    dimensions: { height: 18, width: 24 }
+                    links: [{ url: "https://example.com", text: "Example" }]
+                    images: [{
+                        sourcePath: "%s"
+                        name: "main"
+                        alt: "main view"
+                        icon: true
+                    }]
+                }) { id }
+            }
+            """.formatted(
+                    AppRoot.PATH +
+                    "/frontend/src/assets/img/projects/woodworks/poplar_shelf/in_situ/100.jpg"
+                )
+        );
+
+        assertThat(result.getErrors()).isEmpty();
     }
 
     @Test

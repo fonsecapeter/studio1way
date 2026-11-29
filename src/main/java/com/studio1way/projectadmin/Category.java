@@ -40,6 +40,19 @@ public enum Category {
         " --glaze \"clear\" --dimensions-height 4 --dimensions-width 3" +
         " --dimensions-depth 3 --image-source-path ~/Downloads/cup.jpg" +
         " --image-name cup --image-alt \"white stoneware cup\" --image-icon true"
+    ),
+    PAINTING(
+        "painting",
+        "paintings",
+        "createPainting",
+        "CreatePaintingInput",
+        true,
+        "/paint",
+        "bin/add-project create painting --name \"Paris\" --date 2024-11-16" +
+        " --description \"It was rainy.\" --surface canvas --medium OIL" +
+        " --varnished false --dimensions-height 18 --dimensions-width 24" +
+        " --image-source-path ~/Downloads/paris.jpg --image-name main" +
+        " --image-alt \"painting of Neha walking through Paris\" --image-icon true"
     );
 
     private final String cliName;

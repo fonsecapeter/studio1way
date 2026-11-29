@@ -2,6 +2,7 @@ type Mutation {
     createExperimentalProject(input: CreateExperimentalProjectInput!): ExperimentalProject
     createWoodWork(input: CreateWoodWorkInput!): WoodWork
     createCeramicWare(input: CreateCeramicWareInput!): CeramicWare
+    createPainting(input: CreatePaintingInput!): Painting
 }
 
 input CreateExperimentalProjectInput {
@@ -39,10 +40,28 @@ input CreateCeramicWareInput {
     images: [ProjectImageInput!]!
 }
 
+input CreatePaintingInput {
+    name: String!
+    date: String!
+    description: String!
+    surface: String!
+    medium: PaintingMedium!
+    varnished: Boolean!
+    dimensions: Project2DimensionInput!
+    id: ID
+    links: [ProjectLinkInput!]
+    images: [ProjectImageInput!]!
+}
+
 input Project3DimensionInput {
     height: Float!
     width: Float!
     depth: Float!
+}
+
+input Project2DimensionInput {
+    height: Float!
+    width: Float!
 }
 
 input ProjectVideoInput {
@@ -78,4 +97,13 @@ enum CeramicWareClayBody {
     CROCKD
     GRAY_STONEWARE
     WHITE_STONEWARE
+}
+
+enum PaintingMedium {
+    OIL
+    ACRYLIC
+    PASTEL
+    OIL_PASTEL
+    WATERCOLOR
+    SHARPIE
 }
