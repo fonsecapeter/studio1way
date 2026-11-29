@@ -1,0 +1,31 @@
+{
+  "id": "test-painting",
+  "name": "Test Painting",
+  "icon": {
+    "path": "paintings/test_painting/full",
+    "ext": "JPG",
+    "alt": "the test painting in full"
+  },
+  "links": [],
+  "date": "2026-11-28",
+  "description": "Throwaway demo of the painting create flow. Not a real project.",
+  "images": [
+    {
+      "path": "paintings/test_painting/full",
+      "ext": "JPG",
+      "alt": "the test painting in full"
+    },
+    {
+      "path": "paintings/test_painting/detail",
+      "ext": "JPG",
+      "alt": "detail of the test painting"
+    }
+  ],
+  "dimensions": {
+    "height": 12.0,
+    "width": 9.0
+  },
+  "medium": "WATERCOLOR",
+  "surface": "paper",
+  "varnished": false
+}
