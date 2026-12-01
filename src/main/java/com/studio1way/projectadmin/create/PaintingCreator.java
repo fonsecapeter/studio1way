@@ -74,6 +74,16 @@ public final class PaintingCreator {
         return createProject(input, id, images, resourceFile, assetsDir);
     }
 
+    private static Project2Dimension dimensions(CreatePaintingInput input) {
+        if (input.dimensions() == null) {
+            return null;
+        }
+        return new Project2Dimension(
+            input.dimensions().height(),
+            input.dimensions().width()
+        );
+    }
+
     private Painting existingProject(
         CreatePaintingInput input,
         String id,
@@ -232,7 +242,7 @@ public final class PaintingCreator {
             input.surface(),
             input.medium(),
             input.varnished(),
-            new Project2Dimension(input.dimensions().height(), input.dimensions().width())
+            dimensions(input)
         );
     }
 

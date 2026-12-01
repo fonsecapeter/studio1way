@@ -74,6 +74,17 @@ public final class WoodWorkCreator {
         return createProject(input, id, images, resourceFile, assetsDir);
     }
 
+    private static Project3Dimension dimensions(CreateWoodWorkInput input) {
+        if (input.dimensions() == null) {
+            return null;
+        }
+        return new Project3Dimension(
+            input.dimensions().height(),
+            input.dimensions().width(),
+            input.dimensions().depth()
+        );
+    }
+
     private WoodWork existingProject(
         CreateWoodWorkInput input,
         String id,
@@ -231,11 +242,7 @@ public final class WoodWorkCreator {
             projectImages,
             input.materials(),
             input.finish(),
-            new Project3Dimension(
-                input.dimensions().height(),
-                input.dimensions().width(),
-                input.dimensions().depth()
-            )
+            dimensions(input)
         );
     }
 

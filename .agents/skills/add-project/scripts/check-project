@@ -27,9 +27,9 @@ MODEL = REPO / "src/main/java/com/studio1way/studio1way/model/project"
 
 CATEGORIES = ("ceramicwares", "paintings", "woodworks", "experiments")
 REQUIRED = {
-    "ceramicwares": ["clayBody", "glaze", "dimensions"],
+    "ceramicwares": ["clayBody", "glaze"],
     "paintings": ["surface", "medium", "varnished"],
-    "woodworks": ["materials", "finish", "dimensions"],
+    "woodworks": ["materials", "finish"],
     "experiments": ["variety"],
 }
 

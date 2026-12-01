@@ -101,6 +101,33 @@ public class PaintingCreatorTests {
     }
 
     @Test
+    public void testCreateWithoutDimensionsWritesProjectWithNoDimensions()
+        throws IOException {
+        Map<String, Object> input = validInput();
+        input.remove("dimensions");
+
+        ExecutionResult result = execute(service, input);
+
+        assertThat(result.getErrors()).isEmpty();
+        JsonNode json = OBJECT_MAPPER.readTree(resourceFile.toFile());
+        assertThat(json.has("dimensions")).isFalse();
+        assertThat(PreviewPages.read())
+            .contains("/paint/project/" + ID)
+            .contains("/paint");
+    }
+
+    @Test
+    public void testPartialDimensionsAreRejectedAndWriteNothing() {
+        Map<String, Object> input = validInput();
+        input.put("dimensions", Map.of("height", 18.0));
+
+        ExecutionResult result = execute(service, input);
+
+        assertThat(result.getErrors()).isNotEmpty();
+        assertNothingWritten();
+    }
+
+    @Test
     public void testUnknownInputFieldIsRejectedAndWritesNothing() {
         Map<String, Object> input = validInput();
         input.put("bogus", "value");
