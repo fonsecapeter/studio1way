@@ -30,12 +30,12 @@ the pattern as single-purpose "Add <project>" commits.
   under `src/main/java/com/studio1way/studio1way/model/project/`; the
   scripts parse the enums from there):
   - ceramicwares: `clayBody` (enum), `glaze` (free text), `dimensions`
-    `{height, width, depth}`.
+    `{height, width, depth}`; dimensions is optional and often omitted.
   - paintings: `surface` (free text), `medium` (enum), `varnished`
     (bool), `dimensions` `{height, width}`; dimensions is optional for
     paintings and often omitted.
   - woodworks: `materials` (free text), `finish` (enum), `dimensions`
-    `{height, width, depth}`.
+    `{height, width, depth}`; dimensions is optional and often omitted.
   - experiments: `variety` (free text, required), optional `video`
     `{src (YouTube embed URL), aspectRatio (WIDE | FULL)}`.
 - **Rare extras**: an image can carry an `animation` `{path, alt}` — a gif
@@ -50,9 +50,10 @@ the pattern as single-purpose "Add <project>" commits.
   instead of silently defaulting them: date, links, dimensions, and the
   category fields (clay body and glaze; surface, medium, and varnished;
   materials and finish; variety and video).
-- **Dimensions are usually 0.0** (only a couple of projects carry real
-  measurements). Include the block with zeros for ceramicwares and
-  woodworks; omit it for paintings unless real numbers are provided.
+- **Dimensions are optional** for ceramicwares, paintings, and
+  woodworks. Omit the block entirely when the piece has not been
+  measured — never placeholder zeros; real measurements can be added
+  in a follow-up once they exist.
 - **Alt text** is plain and concrete: what is pictured, in one clause.
   Draft it from the photos and have it reviewed.
 - **Image directory names** are short content words (`main`, `solo`,

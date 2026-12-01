@@ -74,6 +74,17 @@ public final class CeramicWareCreator {
         return createProject(input, id, images, resourceFile, assetsDir);
     }
 
+    private static Project3Dimension dimensions(CreateCeramicWareInput input) {
+        if (input.dimensions() == null) {
+            return null;
+        }
+        return new Project3Dimension(
+            input.dimensions().height(),
+            input.dimensions().width(),
+            input.dimensions().depth()
+        );
+    }
+
     private CeramicWare existingProject(
         CreateCeramicWareInput input,
         String id,
@@ -231,11 +242,7 @@ public final class CeramicWareCreator {
             projectImages,
             input.clayBody(),
             input.glaze(),
-            new Project3Dimension(
-                input.dimensions().height(),
-                input.dimensions().width(),
-                input.dimensions().depth()
-            )
+            dimensions(input)
         );
     }
 

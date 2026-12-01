@@ -15,7 +15,7 @@ public record CreateWoodWorkInput(
     @NotBlank String description,
     @NotBlank String materials,
     @NotNull WoodWork.Finish finish,
-    @NotNull @Valid Project3DimensionInput dimensions,
+    @Valid Project3DimensionInput dimensions,
     List<@Valid ProjectLinkInput> links,
     @NotEmpty List<@Valid ProjectImageInput> images
 ) {}

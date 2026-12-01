@@ -98,6 +98,31 @@ public class WoodWorkCreatorTests {
     }
 
     @Test
+    public void testCreateWithoutDimensionsWritesProjectWithNoDimensions()
+        throws IOException {
+        Map<String, Object> input = validInput();
+        input.remove("dimensions");
+
+        ExecutionResult result = execute(service, input);
+
+        assertThat(result.getErrors()).isEmpty();
+        JsonNode json = OBJECT_MAPPER.readTree(resourceFile.toFile());
+        assertThat(json.has("dimensions")).isFalse();
+        assertThat(PreviewPages.read()).contains("/wood/project/" + ID).contains("/wood");
+    }
+
+    @Test
+    public void testPartialDimensionsAreRejectedAndWriteNothing() {
+        Map<String, Object> input = validInput();
+        input.put("dimensions", Map.of("height", 12.0, "width", 24.0));
+
+        ExecutionResult result = execute(service, input);
+
+        assertThat(result.getErrors()).isNotEmpty();
+        assertNothingWritten();
+    }
+
+    @Test
     public void testUnknownInputFieldIsRejectedAndWritesNothing() {
         Map<String, Object> input = validInput();
         input.put("bogus", "value");

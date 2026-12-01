@@ -15,7 +15,7 @@ public record CreateCeramicWareInput(
     @NotBlank String description,
     @NotNull CeramicWare.ClayBody clayBody,
     @NotBlank String glaze,
-    @Valid @NotNull Project3DimensionInput dimensions,
+    @Valid Project3DimensionInput dimensions,
     List<@Valid ProjectLinkInput> links,
     @NotEmpty List<@Valid ProjectImageInput> images
 ) {}

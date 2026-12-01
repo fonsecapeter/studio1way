@@ -16,7 +16,7 @@ public record CreatePaintingInput(
     @NotBlank String surface,
     @NotNull Painting.Medium medium,
     @NotNull Boolean varnished,
-    @Valid @NotNull Project2DimensionInput dimensions,
+    @Valid Project2DimensionInput dimensions,
     List<@Valid ProjectLinkInput> links,
     @NotEmpty List<@Valid ProjectImageInput> images
 ) {}

@@ -100,6 +100,33 @@ public class CeramicWareCreatorTests {
     }
 
     @Test
+    public void testCreateWithoutDimensionsWritesProjectWithNoDimensions()
+        throws IOException {
+        Map<String, Object> input = validInput();
+        input.remove("dimensions");
+
+        ExecutionResult result = execute(service, input);
+
+        assertThat(result.getErrors()).isEmpty();
+        JsonNode json = OBJECT_MAPPER.readTree(resourceFile.toFile());
+        assertThat(json.has("dimensions")).isFalse();
+        assertThat(PreviewPages.read())
+            .contains("/ceramics/project/" + ID)
+            .contains("/ceramics");
+    }
+
+    @Test
+    public void testPartialDimensionsAreRejectedAndWriteNothing() {
+        Map<String, Object> input = validInput();
+        input.put("dimensions", Map.of("height", 4.0, "width", 3.0));
+
+        ExecutionResult result = execute(service, input);
+
+        assertThat(result.getErrors()).isNotEmpty();
+        assertNothingWritten();
+    }
+
+    @Test
     public void testUnknownInputFieldIsRejectedAndWritesNothing() {
         Map<String, Object> input = validInput();
         input.put("bogus", "value");
