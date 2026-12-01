@@ -1,0 +1,41 @@
+{
+  "id": "bath-shelf",
+  "name": "Bath Shelf",
+  "icon": {
+    "path": "woodworks/bath_shelf/main",
+    "ext": "JPG",
+    "alt": "bath shelf across a bubble bath with a lit candle on it"
+  },
+  "links": [],
+  "date": "2026-09-30",
+  "description": "new apartment has no builtin bath shelf",
+  "images": [
+    {
+      "path": "woodworks/bath_shelf/main",
+      "ext": "JPG",
+      "alt": "bath shelf across a bubble bath with a lit candle on it"
+    },
+    {
+      "path": "woodworks/bath_shelf/fit",
+      "ext": "JPG",
+      "alt": "bath shelf spanning the tub, with water running into a bubble bath below"
+    },
+    {
+      "path": "woodworks/bath_shelf/block",
+      "ext": "JPG",
+      "alt": "a small wooden block on the underside of the bath shelf board"
+    },
+    {
+      "path": "woodworks/bath_shelf/bench",
+      "ext": "JPG",
+      "alt": "the bath shelf board on the workbench, with a tin of paste wax beside it"
+    }
+  ],
+  "materials": "poplar",
+  "finish": "PASTE_WAX",
+  "dimensions": {
+    "depth": 0.0,
+    "height": 0.0,
+    "width": 0.0
+  }
+}
