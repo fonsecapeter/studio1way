@@ -4,7 +4,7 @@
   "icon": {
     "path": "paintings/marrakesh/main",
     "ext": "JPG",
-    "alt": "picure of girl"
+    "alt": "picture of girl"
   },
   "links": [
     {
@@ -18,7 +18,7 @@
     {
       "path": "paintings/marrakesh/main",
       "ext": "JPG",
-      "alt": "picure of girl"
+      "alt": "picture of girl"
     }
   ],
   "medium": "PASTEL",

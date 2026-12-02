@@ -17,10 +17,10 @@
     {
       "path": "experiments/1way_dunks/main",
       "ext": "JPG",
-      "alt": "customer sneaker animation",
+      "alt": "custom sneaker animation",
       "animation": {
         "path": "experiments/1way_dunks/animation",
-        "alt": "customer sneaker animation"
+        "alt": "custom sneaker animation"
       }
     },
     {
